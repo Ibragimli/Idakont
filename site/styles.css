@@ -78,12 +78,22 @@ img { max-width: 100%; display: block; }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 12px;
     color: #fff;
     font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
 
-.brand img { width: 30px; height: 24px; object-fit: contain; }
+/* Loqonun ağ fonu var — dəyirmi künclü ağ "kart" içində */
+.brand img {
+    width: auto;
+    height: 50px;
+    padding: 3px 5px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+}
 
 .nav-links {
     flex: 1;
