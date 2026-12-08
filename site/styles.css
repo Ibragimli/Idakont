@@ -6,8 +6,8 @@
     --text-gray: #6c757d;
     --bg-gray: #F8F8F8;
     --footer: #292929;
-    --footer-text: gray;
-    --footer-title: #949494;
+    --footer-text: #b3b3b3;
+    --footer-title: #e0e0e0;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,6 +16,9 @@ html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Raleway', sans-serif;
+    /* Raleway rəqəmləri default "köhnə üslubda"dır (0, 2, 8 sətirdən aşağı düşür) — düz rəqəmlər */
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
     color: #212529;
     line-height: 1.5;
     background: #fff;
@@ -263,9 +266,13 @@ img { max-width: 100%; display: block; }
 
 .foot-col h6 {
     color: var(--footer-title);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
+    letter-spacing: 1px;
     margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--blue-dark);
+    display: inline-block;
 }
 
 .foot-col p {
@@ -274,13 +281,14 @@ img { max-width: 100%; display: block; }
     gap: 14px;
     color: var(--footer-text);
     font-weight: 500;
-    font-size: 15.4px;
-    line-height: 1.4;
-    letter-spacing: .5px;
-    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
 }
 
-.foot-col p i { font-size: 18px; margin-top: 2px; width: 24px; text-align: center; }
+.foot-col p strong { color: var(--footer-title); font-weight: 700; }
+
+.foot-col p i { font-size: 17px; margin-top: 4px; width: 22px; text-align: center; color: var(--blue-dark); }
 .foot-col a:hover { color: #fff; }
 
 .foot-down {
