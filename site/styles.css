@@ -1,0 +1,327 @@
+/* İDAKONT — statik sayt. Köhnə ASP.NET dizaynına əsaslanır. */
+
+:root {
+    --blue: #0d6efd;
+    --blue-dark: #337ab7;
+    --text-gray: #6c757d;
+    --bg-gray: #F8F8F8;
+    --footer: #292929;
+    --footer-text: gray;
+    --footer-title: #949494;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Raleway', sans-serif;
+    color: #212529;
+    line-height: 1.5;
+    background: #fff;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ---------- Header / Hero ---------- */
+
+.hero {
+    position: relative;
+    height: 55vh;
+    min-height: 360px;
+    background: url('/images/hero.webp') center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    z-index: 12;
+    background-color: rgba(3, 3, 3, 0.75);
+    transition: top .44s ease-in, background-color .44s;
+}
+
+.navbar.fixed {
+    position: fixed;
+    top: 0;
+    background-color: rgba(3, 3, 3, 0.9);
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    position: relative;
+}
+
+.nav-spacer { flex: 1; }
+
+.brand {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 24px;
+}
+
+.brand img { width: 30px; height: 24px; object-fit: contain; }
+
+.nav-links {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.nav-links a {
+    display: block;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-radius: 3px;
+    transition: background-color 0.6s;
+}
+
+.nav-links a:hover { background-color: var(--blue); }
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 4px;
+    color: var(--blue);
+    font-size: 22px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.hero-text {
+    text-align: center;
+    color: #fff;
+    padding: 110px 15px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin: 8px 0 20px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 25px;
+    border-radius: 4px;
+    border: 2px solid var(--blue);
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    text-shadow: none;
+    transition: all .3s;
+}
+
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+.btn-outline { background: transparent; color: var(--blue); }
+.btn-outline:hover { color: #fff; }
+
+/* ---------- Sections ---------- */
+
+.section { padding: 50px 0; }
+.section-gray { background-color: var(--bg-gray); }
+
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+}
+
+/* Hizmetler — köhnə "productBox" kartları üslubunda */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.service {
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all .5s;
+}
+
+.service i {
+    font-size: 36px;
+    color: var(--blue-dark);
+    margin-bottom: 14px;
+    transition: color .5s;
+}
+
+.service h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #5f5f5f;
+    margin-bottom: 8px;
+}
+
+.service p { font-size: 14px; color: #5f5f5f; }
+
+.service:hover {
+    border-color: var(--blue-dark);
+    background: var(--blue-dark);
+}
+
+.service:hover i,
+.service:hover h3,
+.service:hover p { color: #fff; }
+
+/* Hakkımızda / İletişim — iki sütun */
+.two-col {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.two-col.contact { grid-template-columns: 4fr 8fr; }
+
+.about-text p {
+    color: var(--text-gray);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+}
+
+.round-image { display: flex; justify-content: center; }
+.round-image img { width: 100%; max-width: 360px; height: auto; }
+
+.contact-body { text-align: center; }
+
+.contact-lead { color: var(--text-gray); margin-bottom: 20px; }
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.contact-list {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    color: var(--text-gray);
+}
+
+.contact-list i { width: 20px; color: var(--blue-dark); }
+.contact-list a:hover { color: var(--blue); }
+
+/* ---------- Footer ---------- */
+
+.foot-up { background: var(--footer); padding: 26px 0 10px; }
+
+.foot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    border: 1px solid #80808024;
+    padding-top: 24px;
+    padding-bottom: 10px;
+}
+
+.foot-col h6 {
+    color: var(--footer-title);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.foot-col p {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: var(--footer-text);
+    font-weight: 500;
+    font-size: 15.4px;
+    line-height: 1.4;
+    letter-spacing: .5px;
+    margin-bottom: 14px;
+}
+
+.foot-col p i { font-size: 18px; margin-top: 2px; width: 24px; text-align: center; }
+.foot-col a:hover { color: #fff; }
+
+.foot-down {
+    background: var(--footer);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 0 0 4px;
+}
+
+.foot-down .container { border: 1px solid #80808024; padding: 24px 15px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 992px) {
+    .hero { height: 45vh; }
+    .nav-spacer { display: none; }
+    .brand { justify-content: flex-start; }
+    .nav-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        background-color: rgba(3, 3, 3, 0.9);
+        padding: 8px 0;
+    }
+
+    .nav-links.open { display: flex; }
+
+    .two-col,
+    .two-col.contact { grid-template-columns: 1fr; }
+    .two-col.contact .round-image { order: 2; }
+}
+
+@media (max-width: 600px) {
+    .hero { height: 50vh; }
+    .hero-text h1 { font-size: 28px; letter-spacing: 2px; }
+    .hero-text p { font-size: 16px; }
+    .foot-grid { grid-template-columns: 1fr; }
+}
